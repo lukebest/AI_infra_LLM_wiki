@@ -1,5 +1,10 @@
 # Other
 
+* [HBF-EventLab stub](hbf-eventlab-ocp-hbf-simulator.md) + [PDF](HBF-EventLab_OCP_HBF_Simulator_2026.pdf) — arXiv:2611.19861
+* [MixMoMo stub](mixmomo-mobile-gpu-npu-moe.md) + [PDF](MixMoMo_Mobile_GPU_NPU_MoE_2026.pdf) — arXiv:2611.33981
+* [PipeAxes stub](pipeaxes-pipeline-compute-comm-granularity.md) + [PDF](PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf) — arXiv:2611.34615
+* [RISC-V QBS/AKV stub](riscv-qbs-akv-block-quant-kv.md) + [PDF](RISC-V_QBS_AKV_Block_Quant_KV_2026.pdf) — arXiv:2611.31937
+
 * [L2C2 stub](l2c2-chiplet-sparse-distributed-attention.md) + [PDF](L2C2_Chiplet_Sparse_Distributed_Attention_2026.pdf) — arXiv:2611.33691
 * [Gossamer stub](gossamer-constant-budget-kv-compression.md) + [PDF](Gossamer_Constant_Budget_KV_Compression_2026.pdf) — arXiv:2611.29497
 * [EdgeALM stub](edgealm-fpga-audio-language-model.md) + [PDF](EdgeALM_FPGA_Audio_Language_Model_2026.pdf) — arXiv:2611.30216

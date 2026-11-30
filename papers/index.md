@@ -1,5 +1,10 @@
 # Paper
 
+* [HBF-EventLab](hbf-eventlab-ocp-hbf-simulator.md) - 上海交大 / 华中科大 / 中国地质大学 — OCP HBF v0.7.0 事务级离散事件仿真，时序参数尚未对照硬件校准；与 RTX 5070 上 Qwen3-0.6B F16 真实执行拼接，TTFT 从零等待基线 6.392 ms 到覆盖 28 层 FFN 的 20.166 ms，平均 TPOT 从 4.872 ms 到 18.647 ms
+* [MixMoMo](mixmomo-mobile-gpu-npu-moe.md) - 北京大学 / 天津大学 — OnePlus 15（Snapdragon 8 Elite Gen 5）与 OnePlus 13（Snapdragon 8 Elite）板测；三模型五基准平均 decode 相对均匀 Q4_0 为 3.72×、相对最强混合精度基线 1.53×（TPOT，含专家加载与计算）
+* [PipeAxes](pipeaxes-pipeline-compute-comm-granularity.md) - 浙江大学 — 实现于 vLLM v0.23.0；97 次回放、5016 请求，A800 / RTX 4090 / RTX 3090 实测；四阶段 MoE 上 SLO 合格率相对校准 Revisit-PP 为 23.3×、相对 Fixed-4096+Express 为 4.44×；混合 64K 下短请求 p95 TTFT 从原生 vLLM 的 129.8 s 到 512 ms
+* [RISC-V QBS / AKV](riscv-qbs-akv-block-quant-kv.md) - 中科院自动化所 / 国科大 — TSMC 28 nm HPC+ 周期精确 RTL；QBS 在 projection 的 Compute / Matmul 几何均值 35.68× / 51.34×，AKV 相对 Tiled RVV 的 Decode Attention 几何均值 1.45×；完整设计面积 +12.65%，所评投影负载上单位面积吞吐 46.63×、能效 19.78×
+
 * [L2C2](l2c2-chiplet-sparse-distributed-attention.md) - 北京大学 — ASTRA-sim + NS3 + Ramulator 2.0 + Timeloop，8×8 MCM 与资源对齐的 32 GPU 对照；P=512k、N=512 时 Split-Comm 相对 Ring Attention 部分 prefill 1.45×；交织分配与敏捷缓存均衡合在一起，decode 在 MCM / GPU-basic / GPU-NVL72 上平均 1.53× / 1.32× / 1.36×
 * [Gossamer](gossamer-constant-budget-kv-compression.md) - Duke / Intel — MICRO 2026；SCALEsim-v2 周期精确仿真 + 28 nm 综合；8192 token 端到端吞吐相对未压缩最高 16.7×，相对 Oaken / Ecco / R-KV 为 5.5× / 4.9× / 1.8×；定制模块 1.46 mm²、811 mW，约占基线系统面积 0.68%、功耗 0.65%
 * [EdgeALM](edgealm-fpga-audio-language-model.md) - 中山大学集成电路学院 — Alveo U50 装在普通台式主机上板测；8 GB HBM 内可跑到 13B 参数 ALM；Mini-Omni 音频到文本 decode 峰值 169.5 token/s，平均板功耗 26 W、带宽利用率 94%

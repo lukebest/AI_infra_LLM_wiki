@@ -1,5 +1,15 @@
 # Bundle Update Log
 
+## 2026-11-30
+
+### Enrich: HBF-EventLab / MixMoMo / PipeAxes / RISC-V QBS·AKV（论文早报）
+- 新增 Paper：[HBF-EventLab](papers/hbf-eventlab-ocp-hbf-simulator.md)（2611.19861）、[MixMoMo](papers/mixmomo-mobile-gpu-npu-moe.md)（2611.33981）、[PipeAxes](papers/pipeaxes-pipeline-compute-comm-granularity.md)（2611.34615）、[RISC-V QBS / AKV](papers/riscv-qbs-akv-block-quant-kv.md)（2611.31937）
+- Raw：四份 stub + PDF 入 raw/papers/；更新 papers/index.md、raw/papers/index.md
+- Concepts：补 [end-to-end-memory-data-path](concepts/end-to-end-memory-data-path.md)、[ssd-nvme-storage-system](concepts/ssd-nvme-storage-system.md)、[heterogeneous-inference](concepts/heterogeneous-inference.md)、[numeric-formats-ai-hardware](concepts/numeric-formats-ai-hardware.md)、[prefill-decode-divergence](concepts/prefill-decode-divergence.md)、[disaggregated-inference](concepts/disaggregated-inference.md)
+- SCHEMA taxonomy 无新标签
+- 来源：2026-11-30 AI Infra 论文早报（周一列表仍停在 Thursday 26 November 2026，无新于 11-27 的公告；本轮消化上轮优先的 HBF-EventLab、MixMoMo、PipeAxes、RISC-V 块量化矩阵乘与 KV 驻留）
+- **下轮优先**：RankCast（2611.33542）、GPS（2611.33859，HPCA 2027 预取器选择）、Libtt（2611.34273，Tenstorrent 编译器/运行时）、Any-Rate（2611.34402）。更早仍挂：模拟存内计算扩散语言模型（2611.32223，DATE 2027）、RePrism（2611.32545）、RankServe（2611.31869）、TokenJoule（2611.31509）、FlashQLA（2611.32039）、Pudding（2611.30446）、HLWalk（2611.30505）、GC-MoE K3（2611.30542）、BitPrefill（2611.26657）、3D-NAND-CIM（2611.27479）、Contexture（2611.26980）、Weave（2611.27765，与已有 2609.21483 Weave 不是同一篇）、VQACC（2611.27561）、PIVOT（2611.27010）、Twindex（2611.25078）、TideCache（2611.26619）、Aggron（2611.26435）、Callo（2611.18459）、FlashX（2611.25580）、Splice-Core（2611.25617）、CAIMS（2611.25141）、Towards Scale-Up Networking（2611.26156）、DexAttention（2611.23512）、BubbleTea（2611.24496）、LazyWeights（2611.17108）
+
 ## 2026-11-27
 
 ### Enrich: L2C2 / Gossamer / EdgeALM / ISTS（论文早报）

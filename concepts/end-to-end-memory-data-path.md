@@ -11,9 +11,9 @@ tags:
 - noc
 - wse
 - amat
-timestamp: '2026-11-27T00:00:00Z'
+timestamp: '2026-11-30T00:00:00Z'
 created: 2026-07-06
-updated: 2026-11-27
+updated: 2026-11-30
 sources:
 - raw/papers/UlaCache_Unified_Logical_Sparse_KV_Serving_2026.pdf
 - raw/papers/FlatCake_Flat_KVCache_Storage_2026.pdf
@@ -62,6 +62,9 @@ sources:
 - raw/papers/L2C2_Chiplet_Sparse_Distributed_Attention_2026.pdf
 - raw/papers/Gossamer_Constant_Budget_KV_Compression_2026.pdf
 - raw/papers/EdgeALM_FPGA_Audio_Language_Model_2026.pdf
+- raw/papers/HBF-EventLab_OCP_HBF_Simulator_2026.pdf
+- raw/papers/PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf
+- raw/papers/RISC-V_QBS_AKV_Block_Quant_KV_2026.pdf
 ---
 
 # End-to-End Memory Data Path（端到端存储数据路径）
@@ -364,6 +367,10 @@ WSE 简化（无 off-chip）:
 
 [L2C2](/papers/l2c2-chiplet-sparse-distributed-attention.md) 在 8×8 MCM 上用上下文并行保存完整 KV 块，部分 prefill 用 NoI 换访存，decode 再用交织分配与敏捷迁移平衡各秩访问。[Gossamer](/papers/gossamer-constant-budget-kv-compression.md) 把 KV 足迹锁在恒定预算里，用混合精度条目换更大的 batch 和更少的注意力流量。[EdgeALM](/papers/edgealm-fpga-audio-language-model.md) 在 8 GB HBM 的 U50 上靠量化与词表裁剪放下 13B 级音频语言模型，并测到 94% 的带宽利用率。
 
+## 2026-11-30：OCP HBF 请求循环进入 token 时间，以及流水线边界上的激活传输
+
+[HBF-EventLab](/papers/hbf-eventlab-ocp-hbf-simulator.md) 按 OCP HBF v0.7.0 把主机请求、分片写装配与 NAND 调度放进同一事务级事件循环，并与 RTX 5070 上 Qwen3-0.6B 的真实执行拼接：选中 FFN 覆盖到全部 28 层（504 MiB）时，TTFT 从零等待基线 6.392 ms 到 20.166 ms，平均 TPOT 从 4.872 ms 到 18.647 ms；时序参数尚未对照硬件校准，KV 仍留在 GPU。[PipeAxes](/papers/pipeaxes-pipeline-compute-comm-granularity.md) 让流水线各 stage 本地保留 KV，边界激活用 Hadamard-INT4 按独立行组传输；混合 64K 负载上短请求 p95 TTFT 从原生 vLLM 的 129.8 s 到 512 ms。[RISC-V QBS / AKV](/papers/riscv-qbs-akv-block-quant-kv.md) 则把 K/V 显式驻留在向量核旁的 banked SRAM 里，按计算方向供给列/行视图。
+
 # Citations
 
 [1] [raw/articles/arch-study-30d-day-22.md](raw/articles/arch-study-30d-day-22.md) — 存储篇阶段总结（Day 22）
@@ -435,3 +442,6 @@ WSE 简化（无 off-chip）:
 - [arXiv:2611.33691](https://arxiv.org/abs/2611.33691) — L2C2
 - [arXiv:2611.29497](https://arxiv.org/abs/2611.29497) — Gossamer
 - [arXiv:2611.30216](https://arxiv.org/abs/2611.30216) — EdgeALM
+- [arXiv:2611.19861](https://arxiv.org/abs/2611.19861) — HBF-EventLab
+- [arXiv:2611.34615](https://arxiv.org/abs/2611.34615) — PipeAxes
+- [arXiv:2611.31937](https://arxiv.org/abs/2611.31937) — RISC-V QBS / AKV

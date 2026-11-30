@@ -9,9 +9,9 @@ tags:
 - kv-cache
 - latency
 - throughput
-timestamp: '2026-11-27T00:00:00Z'
+timestamp: '2026-11-30T00:00:00Z'
 created: 2026-06-15
-updated: 2026-11-27
+updated: 2026-11-30
 sources:
 - raw/papers/GPU_WSE_Heterogeneity_Complementarity_2026.pdf
 - raw/papers/Understanding_Inference_Scaling_for_LLMs.pdf
@@ -31,6 +31,8 @@ sources:
 - raw/papers/Host_Tier_KV_NPU_Agent_Workflows_2026.pdf
 - raw/papers/L2C2_Chiplet_Sparse_Distributed_Attention_2026.pdf
 - raw/papers/Gossamer_Constant_Budget_KV_Compression_2026.pdf
+- raw/papers/PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf
+- raw/papers/RISC-V_QBS_AKV_Block_Quant_KV_2026.pdf
 ---
 
 # Prefill-Decode Resource Divergence（Prefill vs Decode 资源分歧）
@@ -243,6 +245,10 @@ Agent 工作负载将推理从单条长链变为**多步有状态执行**：
 
 [L2C2](/papers/l2c2-chiplet-sparse-distributed-attention.md) 把多轮智能体拆成部分 prefill 与 decode：前者在中等新输入长度上用 Split-Comm 换 KV 访问，过长输入改回 Ring Attention；后者用交织分配和敏捷均衡处理 CP 秩间的稀疏访存不均。[Gossamer](/papers/gossamer-constant-budget-kv-compression.md) 则表明，长输出推理里 KV 增长会同时抬高每步注意力流量并压低可服务 batch，恒定预算压缩把这两头一起放松。
 
+## 2026-11-30：宽 prefill 按层给 decode 让路，以及 decode 投影与 Attention 的不同寿命
+
+[PipeAxes](/papers/pipeaxes-pipeline-compute-comm-granularity.md) 把 prefill 做成宽 batch、按层切片，decode 插在切片之间，从而避免用同一个 token chunk 同时决定计算宽度和链路占用；四阶段 MoE 上 SLO 合格率相对校准 Revisit-PP 为 23.3×，混合 64K 下短请求 p95 TTFT 到 512 ms。[RISC-V QBS / AKV](/papers/riscv-qbs-akv-block-quant-kv.md) 的投影几何均值来自单 token decode（M=1）；AKV 上 Decode Attention 相对 Tiled RVV 的加速随 KV 从 16 增到 256，由 1.22× 升到 1.60×。
+
 # Citations
 
 [1] [raw/papers/Understanding_Inference_Scaling_for_LLMs.pdf](raw/papers/Understanding_Inference_Scaling_for_LLMs.pdf)
@@ -274,3 +280,5 @@ Agent 工作负载将推理从单条长链变为**多步有状态执行**：
 - [arXiv:2611.25112](https://arxiv.org/abs/2611.25112) — TripleKV
 - [arXiv:2611.33691](https://arxiv.org/abs/2611.33691) — L2C2
 - [arXiv:2611.29497](https://arxiv.org/abs/2611.29497) — Gossamer
+- [arXiv:2611.34615](https://arxiv.org/abs/2611.34615) — PipeAxes
+- [arXiv:2611.31937](https://arxiv.org/abs/2611.31937) — RISC-V QBS / AKV

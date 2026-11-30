@@ -11,15 +11,16 @@ tags:
 - io
 - inference
 - wse
-timestamp: '2026-11-24T00:00:00Z'
+timestamp: '2026-11-30T00:00:00Z'
 created: 2026-07-03
-updated: 2026-11-24
+updated: 2026-11-30
 sources:
 - raw/papers/FlatCake_Flat_KVCache_Storage_2026.pdf
 - raw/articles/arch-study-30d-day-20.md
 - raw/papers/uGDS_UserSpace_GPU_Direct_Storage_2026.pdf
 - raw/papers/HiState_Hybrid_Prefix_Cache_Agent_2026.pdf
 - raw/papers/PagedMoE_Cross_Precision_Expert_Cache_2026.pdf
+- raw/papers/HBF-EventLab_OCP_HBF_Simulator_2026.pdf
 ---
 
 # SSD and NVMe Storage System（SSD 与 NVMe 存储系统）
@@ -171,6 +172,10 @@ Host CPU
 
 [TripleKV](/papers/triplekv-predict-prefetch-protect-agent-kv.md) 把 SSD 当作 L3，用 1 TiB RAID 和 `O_DIRECT` 在工具执行期间把块预取进 64 GiB 主机 DRAM；相对带同一 L3 的 vLLM，临界路径读盘请求从 45–76% 降到 10% 以下。覆盖在 20 个并发、受保护需求碰到 DRAM 上限时会下降。
 
+## 2026-11-30：按 OCP 规范仿真 HBF 的分片装配与读窗口
+
+[HBF-EventLab](/papers/hbf-eventlab-ocp-hbf-simulator.md) 把 OCP HBF v0.7.0 的 DLU 装配（4 KiB、64 个 64 B 分片）、Bank Cache、读窗口与主机–设备命令循环做成事务级离散事件仿真，用来观察 MOCS、Pending DLU 与 host open-DLU 如何共同决定写完成。时序参数尚未对照硬件校准；与真实 GPU 拼接时，KV 仍留在 GPU，走 HBF 的是选中的 FFN 权重。
+
 # Citations
 
 [1] [raw/articles/arch-study-30d-day-20.md](raw/articles/arch-study-30d-day-20.md) — H&P App.D 存储系统（Day 20）
@@ -181,3 +186,4 @@ Host CPU
 - [arXiv:2611.14848](https://arxiv.org/abs/2611.14848) — Tideway
 - [arXiv:2611.21288](https://arxiv.org/abs/2611.21288) — GNoF
 - [arXiv:2611.25112](https://arxiv.org/abs/2611.25112) — TripleKV
+- [arXiv:2611.19861](https://arxiv.org/abs/2611.19861) — HBF-EventLab

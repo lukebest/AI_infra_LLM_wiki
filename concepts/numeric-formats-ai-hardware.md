@@ -8,8 +8,8 @@ tags:
 - gpu
 - accelerator
 - training
-timestamp: '2026-11-27T00:00:00Z'
-updated: 2026-11-27
+timestamp: '2026-11-30T00:00:00Z'
+updated: 2026-11-30
 created: 2026-06-24
 sources:
 - raw/articles/arch-study-30d-day-05.md
@@ -17,6 +17,9 @@ sources:
 - raw/papers/Coffee_Elastic_Precision_Mixed_Precision_LLM_2026.pdf
 - raw/papers/Gossamer_Constant_Budget_KV_Compression_2026.pdf
 - raw/papers/ISTS_Bit_Slice_Steiner_LLM_Accelerator_2026.pdf
+- raw/papers/MixMoMo_Mobile_GPU_NPU_MoE_2026.pdf
+- raw/papers/RISC-V_QBS_AKV_Block_Quant_KV_2026.pdf
+- raw/papers/PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf
 ---
 
 # Numeric Formats for AI Hardware（AI 硬件数值格式）
@@ -107,6 +110,10 @@ Value = (-1)^sign × 1.mantissa × 2^(exponent - bias)
 
 [Gossamer](/papers/gossamer-constant-budget-kv-compression.md) 在恒定 KV 预算里并存全精度条目与量化条目（画图默认 75%/25%），并把量化当作与合并、驱逐并列的硬件动作。[ISTS](/papers/ists-bit-slice-steiner-llm-accelerator.md) 指出低比特 LLM 里低位切片可占处理功耗的 50.5%–70.2%，于是用 Hamming 近邻上的 Steiner 点复用部分和，把低位切片里仍然密集的计算也纳入复用。
 
+## 2026-11-30：质量约束的专家混合精度，原生块量化流，以及 INT4 激活传输
+
+[MixMoMo](/papers/mixmomo-mobile-gpu-npu-moe.md) 在平均 4-bit 专家预算下为不同专家分配位宽，Qwen3-Next-80B-A3B 上 GSM8K / HumanEval / MMLU-Pro 为 84.48% / 92.00% / 75.87%，接近 FP16 的 84.53% / 92.12% / 76.35%。[RISC-V QBS / AKV](/papers/riscv-qbs-akv-block-quant-kv.md) 在 TSMC 28 nm 的 Ara 上把 Q3_K、Q5_K、Q6_K、Q8_0 的格式解析、整数计算与有序 FP32 累加收成原生块流，投影 Compute / Matmul 几何均值为 35.68× / 51.34×。[PipeAxes](/papers/pipeaxes-pipeline-compute-comm-granularity.md) 用融合 Triton Hadamard-INT4 压缩流水线边界激活，相对 BF16，Qwen3-8B 上 MMLU +0.06 个百分点、GSM8K −0.46 个百分点。
+
 # Citations
 
 [1] [raw/articles/arch-study-30d-day-05.md](raw/articles/arch-study-30d-day-05.md) — H&P Appendix J + AI 格式（Day 5）
@@ -120,3 +127,6 @@ Value = (-1)^sign × 1.mantissa × 2^(exponent - bias)
 - [arXiv:2611.27323](https://arxiv.org/abs/2611.27323) — Cruella
 - [arXiv:2611.29497](https://arxiv.org/abs/2611.29497) — Gossamer
 - [arXiv:2611.34630](https://arxiv.org/abs/2611.34630) — ISTS
+- [arXiv:2611.33981](https://arxiv.org/abs/2611.33981) — MixMoMo
+- [arXiv:2611.31937](https://arxiv.org/abs/2611.31937) — RISC-V QBS / AKV
+- [arXiv:2611.34615](https://arxiv.org/abs/2611.34615) — PipeAxes

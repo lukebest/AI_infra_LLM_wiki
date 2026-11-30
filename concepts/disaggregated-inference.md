@@ -7,9 +7,9 @@ tags:
 - serving-system
 - moe
 - disaggregated-inference
-timestamp: '2026-11-11T00:00:00Z'
+timestamp: '2026-11-30T00:00:00Z'
 created: 2026-04-17
-updated: 2026-11-20
+updated: 2026-11-30
 sources:
 - raw/papers/UlaCache_Unified_Logical_Sparse_KV_Serving_2026.pdf
 - raw/papers/FlatCake_Flat_KVCache_Storage_2026.pdf
@@ -50,6 +50,7 @@ sources:
 - raw/papers/NCCL_EP_Offload_MoE_Dispatch_DBO_2026.pdf
 - raw/papers/Decode_Token_Parallelism_TKNP_2026.pdf
 - raw/papers/ShadowPrefill_Per_Step_Model_Routing_2026.pdf
+- raw/papers/PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf
 ---
 
 # Disaggregated Inference（解耦推理）
@@ -271,6 +272,10 @@ disaggregation 引入额外通信 → 需要用 pipeline 并行掩盖延迟。�
 
 2026-11-20：[KIWI](/papers/kiwi-reverse-offload-gpu-initiated.md) 把 KIWI-EP 接到 vLLM 的 decode 侧，prefill 仍用 MORI-EP；在 GLM-5.3、PD 解耦的多节点部署上，八节点 TPOT 最高降低 29%。
 
+## 2026-11-30：流水线并行把 KV 留在 stage 本地，只传压缩激活
+
+[PipeAxes](/papers/pipeaxes-pipeline-compute-comm-granularity.md) 在 PCIe A800 与跨节点 RTX 4090 / 3090 上用流水线并行服务长上下文：各 stage 本地保留 KV，边界激活用 Hadamard-INT4 按独立行组经 TCP 传输。实现于 vLLM v0.23.0。四阶段 MoE、250 Mbps 上，SLO 合格率相对校准 Revisit-PP 为 23.3×、相对 Fixed-4096+Express 为 4.44×；混合 64K 负载上短请求 p95 TTFT 从原生 vLLM 的 129.8 s 到 512 ms。
+
 # Citations
 
 [1] [arXiv:2504.02263](arXiv:2504.02263)
@@ -317,3 +322,4 @@ disaggregation 引入额外通信 → 需要用 pipeline 并行掩盖延迟。�
 - [arXiv:2611.13293](https://arxiv.org/abs/2611.13293) — Decode Token Parallelism (TKNP)
 - [arXiv:2611.13176](https://arxiv.org/abs/2611.13176) — SHADOWPREFILL
 - [arXiv:2611.23848](https://arxiv.org/abs/2611.23848) — KIWI
+- [arXiv:2611.34615](https://arxiv.org/abs/2611.34615) — PipeAxes

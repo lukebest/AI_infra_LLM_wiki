@@ -9,9 +9,9 @@ tags:
 - architecture
 - serving
 - agentic-ai
-timestamp: '2026-11-06T00:00:00Z'
+timestamp: '2026-11-30T00:00:00Z'
 created: 2026-04-16
-updated: 2026-11-09
+updated: 2026-11-30
 sources:
 - raw/papers/GPU_WSE_Heterogeneity_Complementarity_2026.pdf
 - raw/papers/EdgeAgent_UMA_Multi_Agent_Edge_Inference_2026.pdf
@@ -28,6 +28,7 @@ sources:
 - raw/papers/PDScope_Phase_Aware_MoE_CPU_GPU_2026.pdf
 - raw/papers/PagedMoE_Cross_Precision_Expert_Cache_2026.pdf
 - raw/papers/CHARM_Plus_Cross_Hardware_Attention_2026.pdf
+- raw/papers/MixMoMo_Mobile_GPU_NPU_MoE_2026.pdf
 ---
 
 # Heterogeneous Inference（异构推理）
@@ -146,6 +147,10 @@ MoE 稀疏性 → 每个 expert effective batch 小 → 解耦后 GPU HBM 全给
 ## 2026-11-09 补充：跨硬件带宽不均下的 attention 调度
 [CHARM+](/papers/charm-plus-cross-hardware-attention.md) 虽主打训练/长序列 SP，但其 Cross-Hardware Query Parallelism 直接针对 NUMA/跨节点带宽失衡与同步拖尾，可与异构推理中的跨域调度对照。
 
+## 2026-11-30：手机 SoC 上按精度组把 MoE 专家分给 GPU 与 NPU
+
+[MixMoMo](/papers/mixmomo-mobile-gpu-npu-moe.md) 在 OnePlus 15（Snapdragon 8 Elite Gen 5）与 OnePlus 13（Snapdragon 8 Elite）上，用离线量化画像加当前激活做质量约束的专家位宽分配，再按精度组把专家分给 GPU 与 Hexagon NPU，并用 HVX 做跨 tile 并行反量化。三模型五基准上，平均 decode 相对均匀 Q4_0 为 3.72×，相对最强混合精度基线为 1.53×（TPOT，含专家加载与计算）。
+
 # Citations
 
 [PDD] [arXiv:2609.13161](https://arxiv.org/pdf/2609.13161)
@@ -168,3 +173,4 @@ MoE 稀疏性 → 每个 expert effective batch 小 → 解耦后 GPU HBM 全给
 [15] [arXiv:2610.37810](https://arxiv.org/abs/2610.37810) — ConfluxServe
 [16] [arXiv:2610.39216](https://arxiv.org/abs/2610.39216) — PDScope
 [17] [arXiv:2611.03173](https://arxiv.org/abs/2611.03173) — PagedMoE
+- [arXiv:2611.33981](https://arxiv.org/abs/2611.33981) — MixMoMo
