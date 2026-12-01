@@ -8,14 +8,15 @@ tags:
 - serving
 - deepseek
 - scheduling
-timestamp: '2026-06-24T00:00:00Z'
+timestamp: '2026-12-01T00:00:00Z'
 created: 2026-06-24
-updated: 2026-10-14
+updated: 2026-12-01
 sources:
 - raw/papers/Adaptive_DHiSparse_Speculative_Hierarchical_KV_2026.pdf
 - raw/papers/DSpark_Confidence-Scheduled_Speculative_Decoding_2026.pdf
 - raw/papers/SPECTRA_Speculative_Decoding_Reconfigurable_Tiled_2026.pdf
 - raw/papers/HeteroReason_FPGA_GPU_Speculative_Reasoning_2026.pdf
+- raw/papers/Tree_Speculative_Decoding_Static_Graph_NPU_2026.pdf
 - raw/papers/SpecStream_Resource_Efficient_Speculative_Decoding_2026.pdf
 ---
 
@@ -102,9 +103,14 @@ Sequential stage (Markov/RNN head): 采样 x_k ~ p_k(·|x_0, x_<k)
 
 [Adaptive DHiSparse](/papers/adaptive-dhisparse-speculative-hierarchical-kv.md) 把 DSpark / DFlash2 接到 HiSparse 式 host 卸荷稀疏 KV 上：验证期多个 query 共享缺失行取回，草稿 KV 用窗口环形缓冲，每会话只多 0.060 GiB 必需状态；同时让 GPU 驻留历史随负载伸缩。B300 上 GLM-5.3 100K/C128 每块 decode GPU **793 tok/s**（HiSparse **1.45×**，其中投机贡献 1.27×）；DeepSeek-V4.1-Flash 500K/C512 + DSpark 达常驻服务 **1.85×**。与 [SpecStream](/papers/specstream-resource-efficient-speculative-decoding.md) 一起说明：长上下文下投机的收益要和 KV 驻留预算一起算。
 
+## 2026-12-01：把 DFlash 树验证接到商用静态图 NPU
+
+[Tree Speculative Decoding on ATOM+](/papers/tree-speculative-decoding-static-graph-npu.md) 在 Rebellions ATOM+ 上用 DFlash 做草稿器，把修复行和树行塞进一次固定的 32 行调用。去掉块边界回放后，16 行线性路径从 59.3 升到 92.3 token/s；预登记的 120 道 GSM8K 上，树验证器相对最快线性基线在 Qwen3-4B / 8B 吞吐 +12.2% / +13.2%。编译查询形状本身就会改变浮点输出，4B 丢失的那一道可以用形状变化单独复现。
+
 # Citations
 
 [1] [raw/papers/DSpark_Confidence-Scheduled_Speculative_Decoding_2026.pdf](raw/papers/DSpark_Confidence-Scheduled_Speculative_Decoding_2026.pdf) — Cheng et al., DeepSeek-AI / PKU (2026)
 [2] [arXiv:2609.28717](https://arxiv.org/pdf/2609.28717) — HeteroReason
 [7] [arXiv:2609.33184](https://arxiv.org/pdf/2609.33184) — SpecStream
 [8] [arXiv:2610.13708](https://arxiv.org/abs/2610.13708) — Adaptive DHiSparse
+- [arXiv:2611.35587](https://arxiv.org/abs/2611.35587) — Tree Speculative Decoding on ATOM+

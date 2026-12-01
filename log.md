@@ -1,5 +1,15 @@
 # Bundle Update Log
 
+## 2026-12-01
+
+### Enrich: Upright DRAM on Logic / NoP Generator / TokenSimV3 / Tree SD on ATOM+（论文早报）
+- 新增 Paper：[Upright DRAM on Logic](papers/upright-dram-on-logic-memory-cubes.md)（2611.35524）、[NoP Generator](papers/nop-generator-chiplet-package-codesign.md)（2611.37169）、[TokenSimV3](papers/tokensimv3-agentic-serving-simulator.md)（2611.35704）、[Tree Speculative Decoding on ATOM+](papers/tree-speculative-decoding-static-graph-npu.md)（2611.35587）
+- Raw：四份 stub + PDF 入 raw/papers/；更新 papers/index.md、raw/papers/index.md
+- Concepts：补 [3d-stacking-technologies](concepts/3d-stacking-technologies.md)、[3d-stacked-ai-chip](concepts/3d-stacked-ai-chip.md)、[dram-memory-system](concepts/dram-memory-system.md)、[end-to-end-memory-data-path](concepts/end-to-end-memory-data-path.md)、[interconnection-network-design-space](concepts/interconnection-network-design-space.md)、[disaggregated-inference](concepts/disaggregated-inference.md)、[ssd-nvme-storage-system](concepts/ssd-nvme-storage-system.md)、[dspark-speculative-decoding](concepts/dspark-speculative-decoding.md)
+- SCHEMA taxonomy 无新标签
+- 来源：2026-12-01 AI Infra 论文早报（周一 11-30 新公告已切换；本轮消化其中的 Upright DRAM、NoP Generator、TokenSimV3，以及跨列到 cs.AR、主科为 cs.DC 的 ATOM+ 树形投机解码。上轮优先的 RankCast、GPS、Libtt、Any-Rate 仍挂）
+- **下轮优先**：Barter（2611.36233，工具交错服务里用工作流进度交换 KV 驻留）；Mind the Gap（2611.36722，流水线并行服务消泡）；Ambar（2611.35212，智能体沙箱内存管理）；ROSS（2611.34978，双平面 LLM 服务仿真）。周一还记下但未深挖：FlexEngram（2611.37738，分层 CXL 上扩展 Engram，平均 decode 只比 VanillaEngram 高 3.15%）；Presage（2611.36851）；GPUFREELINSCALELLM（2611.37426）；What Is Reconfiguration Delay（2611.34955，光子交换的端到端重配时延）；ChipArc（2611.37679）；QiMeng-TheoremV（2611.36857）。更早仍挂：RankCast（2611.33542）、GPS（2611.33859，HPCA 2027 预取器选择）、Libtt（2611.34273，Tenstorrent 编译器/运行时）、Any-Rate（2611.34402）、模拟存内计算扩散语言模型（2611.32223，DATE 2027）、RePrism（2611.32545）、RankServe（2611.31869）、TokenJoule（2611.31509）、FlashQLA（2611.32039）、Pudding（2611.30446）、HLWalk（2611.30505）、GC-MoE K3（2611.30542）。
+
 ## 2026-11-30
 
 ### Enrich: HBF-EventLab / MixMoMo / PipeAxes / RISC-V QBS·AKV（论文早报）

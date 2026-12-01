@@ -13,9 +13,9 @@ tags:
 - chiplet
 - wse
 - noc
-timestamp: '2026-11-24T00:00:00Z'
+timestamp: '2026-12-01T00:00:00Z'
 created: '2026-07-31'
-updated: 2026-11-24
+updated: 2026-12-01
 sources:
 - raw/articles/3d-noc-study-01-tsv-process-tech.md
 - raw/articles/3d-noc-study-02-monolithic-vs-tsv.md
@@ -28,6 +28,7 @@ sources:
 - papers/thame-3d-memory-enabled-heterogeneous-moe.md
 - raw/papers/Huawei_Tau_Chip_LogicFolding_Thermal_2026.pdf
 - raw/papers/NORmal_3D_FeNOR_LPDDR6_Main_Memory_2026.pdf
+- raw/papers/Upright_DRAM_on_Logic_Memory_Cubes_2026.pdf
 - papers/normal-3d-fenor-lpddr6-main-memory.md
 ---
 
@@ -162,6 +163,10 @@ imec 用 MI300X 式 chiplet GPU 建模（[Embodied Emissions 2.5D vs 3D](/papers
 
 [FOREST](/papers/forest-hbf-rram-hbm-speculative.md) 把投机解码拆到三棵存储–计算树上：HBF 做目标校验，3D 堆叠 RRAM 做草稿起草，HBM 做 KV 注意力。22 nm 综合加存储器模型给出的三树封装投影约 424.92 mm²、系统功率 101.35 W。
 
+## 2026-12-01：把 DRAM 立在逻辑裸片上的边缘键合立方体
+
+[Upright DRAM on Logic](/papers/upright-dram-on-logic-memory-cubes.md) 把液冷直立 DRAM 立方体立在光刻尺寸逻辑裸片上，用底部边缘微凸点键合，并让每个核主要访问正上方通道。投影凸点间距下设计空间探索给出 45.2 TB/s（受供电压降限制），旁置 HBM 为 14.9 TB/s；已演示的粗间距下 MPU 为 2.6 TB/s，旁置 HBM 为 8.9 TB/s。同一轮的 [NoP Generator](/papers/nop-generator-chiplet-package-codesign.md) 在 2.5D 互连与 3D 堆叠的组合里搜索芯粒边界和封装成本。
+
 # Citations
 
 [1] [raw/articles/3d-noc-study-02-monolithic-vs-tsv.md](raw/articles/3d-noc-study-02-monolithic-vs-tsv.md) — Monolithic vs TSV 学记
@@ -181,3 +186,5 @@ imec 用 MI300X 式 chiplet GPU 建模（[Embodied Emissions 2.5D vs 3D](/papers
 - [arXiv:2611.07707](https://arxiv.org/abs/2611.07707) — CAMP（3D-IMC mapping）
 - [arXiv:2611.13644](https://arxiv.org/abs/2611.13644) — Tri-Stack-PIM（ICCAD’26）
 - [arXiv:2611.27701](https://arxiv.org/abs/2611.27701) — FOREST
+- [arXiv:2611.35524](https://arxiv.org/abs/2611.35524) — Upright DRAM on Logic
+- [arXiv:2611.37169](https://arxiv.org/abs/2611.37169) — NoP Generator

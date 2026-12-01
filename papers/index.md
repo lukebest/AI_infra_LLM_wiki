@@ -1,5 +1,10 @@
 # Paper
 
+* [Upright DRAM on Logic](upright-dram-on-logic-memory-cubes.md) - 复旦 / Trace Intelligence / 爱丁堡 — MPU 直立 DRAM 立方体立在光刻尺寸逻辑裸片上；已演示凸点间距下达 2.6 TB/s（旁置 HBM 8.9 TB/s），投影间距下达 45.2 TB/s（旁置 HBM 14.9 TB/s，受压降限制）；8B–70B 在 12 ms TPOT 下 decode 吞吐为旁置 HBM 的 2.1–2.4×（主机步进按 H100 拟合）
+* [NoP Generator](nop-generator-chiplet-package-codesign.md) - 复旦大学 — Network-on-Package 协同设计；七个商用处理器/加速器基准、100 万颗产量下，成本导向把封装成本几何均值降到人工参考的 73.1%；容量导向在成本上限内把已安装容量几何均值降 16.8%、成本降 2.1%
+* [TokenSimV3](tokensimv3-agentic-serving-simulator.md) - 北京大学 — 智能体与解耦 LLM 服务全栈仿真；生产 GB200/GB300 上 188,580 条多节点请求吞吐误差 7.1%–9.9%；B200 分层条件 TTFT p50 误差 0.20%–7.47%；相对 LLMServingSim 2.0 最高 57.3×，相对 ASTRA-sim 平坦 Ring 为 553×
+* [Tree Speculative Decoding on ATOM+](tree-speculative-decoding-static-graph-npu.md) - 高丽大学 — Rebellions ATOM+ 板测；去掉块边界回放后线性基线从 59.3 升到 92.3 token/s；120 道 GSM8K 上 32 行树验证器相对最快线性基线在 Qwen3-4B / 8B 吞吐 +12.2% / +13.2%，板级每 token 能量 −10.0% / −11.1%
+
 * [HBF-EventLab](hbf-eventlab-ocp-hbf-simulator.md) - 上海交大 / 华中科大 / 中国地质大学 — OCP HBF v0.7.0 事务级离散事件仿真，时序参数尚未对照硬件校准；与 RTX 5070 上 Qwen3-0.6B F16 真实执行拼接，TTFT 从零等待基线 6.392 ms 到覆盖 28 层 FFN 的 20.166 ms，平均 TPOT 从 4.872 ms 到 18.647 ms
 * [MixMoMo](mixmomo-mobile-gpu-npu-moe.md) - 北京大学 / 天津大学 — OnePlus 15（Snapdragon 8 Elite Gen 5）与 OnePlus 13（Snapdragon 8 Elite）板测；三模型五基准平均 decode 相对均匀 Q4_0 为 3.72×、相对最强混合精度基线 1.53×（TPOT，含专家加载与计算）
 * [PipeAxes](pipeaxes-pipeline-compute-comm-granularity.md) - 浙江大学 — 实现于 vLLM v0.23.0；97 次回放、5016 请求，A800 / RTX 4090 / RTX 3090 实测；四阶段 MoE 上 SLO 合格率相对校准 Revisit-PP 为 23.3×、相对 Fixed-4096+Express 为 4.44×；混合 64K 下短请求 p95 TTFT 从原生 vLLM 的 129.8 s 到 512 ms

@@ -11,15 +11,16 @@ tags:
 - io
 - inference
 - wse
-timestamp: '2026-11-30T00:00:00Z'
+timestamp: '2026-12-01T00:00:00Z'
 created: 2026-07-03
-updated: 2026-11-30
+updated: 2026-12-01
 sources:
 - raw/papers/FlatCake_Flat_KVCache_Storage_2026.pdf
 - raw/articles/arch-study-30d-day-20.md
 - raw/papers/uGDS_UserSpace_GPU_Direct_Storage_2026.pdf
 - raw/papers/HiState_Hybrid_Prefix_Cache_Agent_2026.pdf
 - raw/papers/PagedMoE_Cross_Precision_Expert_Cache_2026.pdf
+- raw/papers/TokenSimV3_Agentic_Serving_Simulator_2026.pdf
 - raw/papers/HBF-EventLab_OCP_HBF_Simulator_2026.pdf
 ---
 
@@ -176,6 +177,10 @@ Host CPU
 
 [HBF-EventLab](/papers/hbf-eventlab-ocp-hbf-simulator.md) 把 OCP HBF v0.7.0 的 DLU 装配（4 KiB、64 个 64 B 分片）、Bank Cache、读窗口与主机–设备命令循环做成事务级离散事件仿真，用来观察 MOCS、Pending DLU 与 host open-DLU 如何共同决定写完成。时序参数尚未对照硬件校准；与真实 GPU 拼接时，KV 仍留在 GPU，走 HBF 的是选中的 FFN 权重。
 
+## 2026-12-01：在智能体服务仿真里比较 HBF 与 NVMe 以及读写调度
+
+[TokenSimV3](/papers/tokensimv3-agentic-serving-simulator.md) 把 HBF 做成 L3 存储插件，在 8×B200 上比较 NVMe SSD-24 与两种 HBF 组织。相对 SSD-24，HBF 把智能体吞吐提高到 3.05×–3.69×；读优先、写限速和工具暂停期前缀预取把 HBF-1 的 JCT p50 从 230.6 s 降到 107.0 s（−53.6%）。这些数字来自仿真探索。
+
 # Citations
 
 [1] [raw/articles/arch-study-30d-day-20.md](raw/articles/arch-study-30d-day-20.md) — H&P App.D 存储系统（Day 20）
@@ -187,3 +192,4 @@ Host CPU
 - [arXiv:2611.21288](https://arxiv.org/abs/2611.21288) — GNoF
 - [arXiv:2611.25112](https://arxiv.org/abs/2611.25112) — TripleKV
 - [arXiv:2611.19861](https://arxiv.org/abs/2611.19861) — HBF-EventLab
+- [arXiv:2611.35704](https://arxiv.org/abs/2611.35704) — TokenSimV3

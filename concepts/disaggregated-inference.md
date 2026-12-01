@@ -7,9 +7,9 @@ tags:
 - serving-system
 - moe
 - disaggregated-inference
-timestamp: '2026-11-30T00:00:00Z'
+timestamp: '2026-12-01T00:00:00Z'
 created: 2026-04-17
-updated: 2026-11-30
+updated: 2026-12-01
 sources:
 - raw/papers/UlaCache_Unified_Logical_Sparse_KV_Serving_2026.pdf
 - raw/papers/FlatCake_Flat_KVCache_Storage_2026.pdf
@@ -50,6 +50,7 @@ sources:
 - raw/papers/NCCL_EP_Offload_MoE_Dispatch_DBO_2026.pdf
 - raw/papers/Decode_Token_Parallelism_TKNP_2026.pdf
 - raw/papers/ShadowPrefill_Per_Step_Model_Routing_2026.pdf
+- raw/papers/TokenSimV3_Agentic_Serving_Simulator_2026.pdf
 - raw/papers/PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf
 ---
 
@@ -276,6 +277,10 @@ disaggregation 引入额外通信 → 需要用 pipeline 并行掩盖延迟。�
 
 [PipeAxes](/papers/pipeaxes-pipeline-compute-comm-granularity.md) 在 PCIe A800 与跨节点 RTX 4090 / 3090 上用流水线并行服务长上下文：各 stage 本地保留 KV，边界激活用 Hadamard-INT4 按独立行组经 TCP 传输。实现于 vLLM v0.23.0。四阶段 MoE、250 Mbps 上，SLO 合格率相对校准 Revisit-PP 为 23.3×、相对 Fixed-4096+Express 为 4.44×；混合 64K 负载上短请求 p95 TTFT 从原生 vLLM 的 129.8 s 到 512 ms。
 
+## 2026-12-01：用全栈仿真扫描 P/D 与 AF 解耦，以及智能体多层 KV
+
+[TokenSimV3](/papers/tokensimv3-agentic-serving-simulator.md) 在生产 GB200/GB300 上把多节点智能体吞吐误差落到 7.1%–9.9%，并用来扫描 P/D 配比和抗抖动的 Attention–FFN 解耦。8×B200 上可编程 KV 相对被动 LRU 最高把吞吐提高 41.1%；AF 在抖动和 1% 织物重试下把合格 goodput 恢复 27.1×。这些策略数字来自已校准仿真器上的探索。
+
 # Citations
 
 [1] [arXiv:2504.02263](arXiv:2504.02263)
@@ -323,3 +328,4 @@ disaggregation 引入额外通信 → 需要用 pipeline 并行掩盖延迟。�
 - [arXiv:2611.13176](https://arxiv.org/abs/2611.13176) — SHADOWPREFILL
 - [arXiv:2611.23848](https://arxiv.org/abs/2611.23848) — KIWI
 - [arXiv:2611.34615](https://arxiv.org/abs/2611.34615) — PipeAxes
+- [arXiv:2611.35704](https://arxiv.org/abs/2611.35704) — TokenSimV3

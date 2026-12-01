@@ -1,5 +1,10 @@
 # Other
 
+* [Upright DRAM on Logic stub](upright-dram-on-logic-memory-cubes.md) + [PDF](Upright_DRAM_on_Logic_Memory_Cubes_2026.pdf) — arXiv:2611.35524
+* [NoP Generator stub](nop-generator-chiplet-package-codesign.md) + [PDF](NoP_Generator_Chiplet_Package_Codesign_2026.pdf) — arXiv:2611.37169
+* [TokenSimV3 stub](tokensimv3-agentic-serving-simulator.md) + [PDF](TokenSimV3_Agentic_Serving_Simulator_2026.pdf) — arXiv:2611.35704
+* [Tree Speculative Decoding stub](tree-speculative-decoding-static-graph-npu.md) + [PDF](Tree_Speculative_Decoding_Static_Graph_NPU_2026.pdf) — arXiv:2611.35587
+
 * [HBF-EventLab stub](hbf-eventlab-ocp-hbf-simulator.md) + [PDF](HBF-EventLab_OCP_HBF_Simulator_2026.pdf) — arXiv:2611.19861
 * [MixMoMo stub](mixmomo-mobile-gpu-npu-moe.md) + [PDF](MixMoMo_Mobile_GPU_NPU_MoE_2026.pdf) — arXiv:2611.33981
 * [PipeAxes stub](pipeaxes-pipeline-compute-comm-granularity.md) + [PDF](PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf) — arXiv:2611.34615

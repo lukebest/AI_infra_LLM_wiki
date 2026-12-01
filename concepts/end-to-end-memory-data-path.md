@@ -11,9 +11,9 @@ tags:
 - noc
 - wse
 - amat
-timestamp: '2026-11-30T00:00:00Z'
+timestamp: '2026-12-01T00:00:00Z'
 created: 2026-07-06
-updated: 2026-11-30
+updated: 2026-12-01
 sources:
 - raw/papers/UlaCache_Unified_Logical_Sparse_KV_Serving_2026.pdf
 - raw/papers/FlatCake_Flat_KVCache_Storage_2026.pdf
@@ -64,7 +64,10 @@ sources:
 - raw/papers/EdgeALM_FPGA_Audio_Language_Model_2026.pdf
 - raw/papers/HBF-EventLab_OCP_HBF_Simulator_2026.pdf
 - raw/papers/PipeAxes_Pipeline_Compute_Comm_Granularity_2026.pdf
+- raw/papers/Upright_DRAM_on_Logic_Memory_Cubes_2026.pdf
 - raw/papers/RISC-V_QBS_AKV_Block_Quant_KV_2026.pdf
+- raw/papers/TokenSimV3_Agentic_Serving_Simulator_2026.pdf
+- raw/papers/Tree_Speculative_Decoding_Static_Graph_NPU_2026.pdf
 ---
 
 # End-to-End Memory Data Path（端到端存储数据路径）
@@ -371,6 +374,10 @@ WSE 简化（无 off-chip）:
 
 [HBF-EventLab](/papers/hbf-eventlab-ocp-hbf-simulator.md) 按 OCP HBF v0.7.0 把主机请求、分片写装配与 NAND 调度放进同一事务级事件循环，并与 RTX 5070 上 Qwen3-0.6B 的真实执行拼接：选中 FFN 覆盖到全部 28 层（504 MiB）时，TTFT 从零等待基线 6.392 ms 到 20.166 ms，平均 TPOT 从 4.872 ms 到 18.647 ms；时序参数尚未对照硬件校准，KV 仍留在 GPU。[PipeAxes](/papers/pipeaxes-pipeline-compute-comm-granularity.md) 让流水线各 stage 本地保留 KV，边界激活用 Hadamard-INT4 按独立行组传输；混合 64K 负载上短请求 p95 TTFT 从原生 vLLM 的 129.8 s 到 512 ms。[RISC-V QBS / AKV](/papers/riscv-qbs-akv-block-quant-kv.md) 则把 K/V 显式驻留在向量核旁的 banked SRAM 里，按计算方向供给列/行视图。
 
+## 2026-12-01：直立近逻辑内存、智能体三层 KV，以及静态图上的同呼 KV 修复
+
+[Upright DRAM on Logic](/papers/upright-dram-on-logic-memory-cubes.md) 把权重与 KV 的逐步读取映射到立在逻辑裸片上的 DRAM 立方体，并用通道就近映射压低片上对剖流量。[TokenSimV3](/papers/tokensimv3-agentic-serving-simulator.md) 把智能体工具暂停与父子同步接到 L1 GPU / L2 主机 DRAM / L3 共享存储的可编程 KV 层次，并在仿真里扫描 HBF 的读写调度。[Tree Speculative Decoding on ATOM+](/papers/tree-speculative-decoding-static-graph-npu.md) 在运行时拥有物理 KV 的静态图 NPU 上，用同一次固定形状调用完成树验证和水位修复。
+
 # Citations
 
 [1] [raw/articles/arch-study-30d-day-22.md](raw/articles/arch-study-30d-day-22.md) — 存储篇阶段总结（Day 22）
@@ -445,3 +452,6 @@ WSE 简化（无 off-chip）:
 - [arXiv:2611.19861](https://arxiv.org/abs/2611.19861) — HBF-EventLab
 - [arXiv:2611.34615](https://arxiv.org/abs/2611.34615) — PipeAxes
 - [arXiv:2611.31937](https://arxiv.org/abs/2611.31937) — RISC-V QBS / AKV
+- [arXiv:2611.35524](https://arxiv.org/abs/2611.35524) — Upright DRAM on Logic
+- [arXiv:2611.35704](https://arxiv.org/abs/2611.35704) — TokenSimV3
+- [arXiv:2611.35587](https://arxiv.org/abs/2611.35587) — Tree Speculative Decoding on ATOM+
