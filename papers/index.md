@@ -1,5 +1,10 @@
 # Paper
 
+* [SparseWafer](sparsewafer-dynamic-sparse-prefill-wse.md) - 康涅狄格大学 — WSE-3 模拟器及校准模型；XAttention mask 下相对条带稀疏放置 1.31–1.49×，稀疏相对稠密从 1.13–1.35× 提到 1.47–1.90×；RULER 最多低 1.8 分
+* [CASCADE](cascade-cost-aware-chbm-array.md) - SK hynix / 伊利诺伊理工 — 16 颗同构 cHBM（HBM4 8-Hi，器件 384 GB）跑完整 MoE decode；单器件相对 Rubin 吞吐最高 1.71×、能效 3.74×，八器件相对 Rubin / AMMA+Rubin 最高 2.52× / 3.51×；10 万套下每套 SiP 成本相对 AMMA 低 38.4%
+* [Glimpse](glimpse-edge-speculative-decoding.md) - KU Leuven MICAS / vivo — HPCA 2027；端侧投机验证用草稿注意力选块；相对 EAGLE-3，2K–64K 平均 TPOT 1.33–1.74×、能效 1.40–1.76×，16 nm 上 ISU 面积 +2.7%
+* [Ambar](ambar-agentic-sandbox-memory.md) - UT Austin / Meta — 96 核 Turin 整机实测（LLM 轨迹回放）；相对常规预留并发 5.9×（965 vs 163），SWE-agent / DABStep 有用 CPU 为 4.9× / 6.6×，P50 任务时间 +5.5% / +3.3%
+
 * [Upright DRAM on Logic](upright-dram-on-logic-memory-cubes.md) - 复旦 / Trace Intelligence / 爱丁堡 — MPU 直立 DRAM 立方体立在光刻尺寸逻辑裸片上；已演示凸点间距下达 2.6 TB/s（旁置 HBM 8.9 TB/s），投影间距下达 45.2 TB/s（旁置 HBM 14.9 TB/s，受压降限制）；8B–70B 在 12 ms TPOT 下 decode 吞吐为旁置 HBM 的 2.1–2.4×（主机步进按 H100 拟合）
 * [NoP Generator](nop-generator-chiplet-package-codesign.md) - 复旦大学 — Network-on-Package 协同设计；七个商用处理器/加速器基准、100 万颗产量下，成本导向把封装成本几何均值降到人工参考的 73.1%；容量导向在成本上限内把已安装容量几何均值降 16.8%、成本降 2.1%
 * [TokenSimV3](tokensimv3-agentic-serving-simulator.md) - 北京大学 — 智能体与解耦 LLM 服务全栈仿真；生产 GB200/GB300 上 188,580 条多节点请求吞吐误差 7.1%–9.9%；B200 分层条件 TTFT p50 误差 0.20%–7.47%；相对 LLMServingSim 2.0 最高 57.3×，相对 ASTRA-sim 平坦 Ring 为 553×

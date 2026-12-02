@@ -68,6 +68,8 @@ sources:
 
 - [ANOR](/papers/anor-gpu-pnm-sparse-attention.md) — 把 CXL-PNM 当作稀疏注意力缺失的计算层：命中留在 GPU 缓存，缺失在近存上算完再有界更新；评估为 H100 NVL 剖析加 LLMServingSim / M2NDP 建模
 
+2026-12-02：[Ambar](/papers/ambar-agentic-sandbox-memory.md) 把 CXL 和 SSD 用到智能体沙箱空闲期：等用户的沙箱下沉到 SSD，等 LLM 的沙箱留在更快层，并按预测窗口恢复热页。Turin 整机实测上，相对整段预留本机 DRAM 的 Baseline，并发从 163 提到 965（5.9×），SWE-agent 有用 CPU 从 4.7% 到 22.8%。
+
 # Citations
 
 [1] [raw/papers/M5_CXL_Tiered_Memory_Page_Migration_2025.pdf](raw/papers/M5_CXL_Tiered_Memory_Page_Migration_2025.pdf)
@@ -80,3 +82,4 @@ sources:
 [8] [arXiv:2609.13592](https://arxiv.org/pdf/2609.13592) — BOOST
 [9] [arXiv:2609.09643](https://arxiv.org/pdf/2609.09643) — UNISON
 - [arXiv:2611.30417](https://arxiv.org/abs/2611.30417) — ANOR
+- [arXiv:2611.35212](https://arxiv.org/abs/2611.35212) — Ambar

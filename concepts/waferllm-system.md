@@ -164,8 +164,16 @@ SpaDA 报告 WSE-2 **82× GEMV vs A100**（HPDC'24 手写 CSL baseline）；Wafe
 
 [WaferTetris](/papers/wafertetris-freeform-wafer-mapping.md)（Edinburgh / Waterloo / Toronto，含 Congjie He 与 Luo Mai）在保留 WaferLLM PE-task 的前提下去掉矩形 island 约束，用复发吞吐模型和 per-color gate 把 FPGA 布局布线约束到 WSE 路由。评测在商用 WSE-3 上进行。对手工 WaferLLM，双方都能跑的配置上 per-user 吞吐 **1.04–1.10×**，LLaMA3.1-8B 最大成功上下文从 **44k** 提到 **80k**（**1.8×**，WSE-2 与 WSE-3 预算皆然）。对重实现的模板自动映射 CU.POKer，系统吞吐为 **3.24–4.42×**。
 
+- [SparseWafer](/papers/sparsewafer-dynamic-sparse-prefill-wse.md) — 动态稀疏 prefill；相对条带放置 1.31–1.49×
+
+## 2026-12-02：SparseWafer 把动态稀疏 Prefill 接到同一套晶圆数据流上
+
+[SparseWafer](/papers/sparsewafer-dynamic-sparse-prefill-wse.md) 沿用 WaferLLM 的 GEMM 阶段，在 WSE-3 静态路由、流控组播上处理动态块稀疏 prefill。共享 KV 流上的反压会让条带放置下的稀疏注意力仍占稠密时间的 53–85%。单位循环放置与按头起始偏移把最长上下文上相对条带稀疏放置的速度提到 1.31–1.49×，稀疏相对稠密从 1.13–1.35× 提到 1.47–1.90×。评测在 Cerebras SDK 模拟器及校准模型上，RULER 上 XAttention stride 8 最多低 1.8 分。
+
+
 # Citations
 
 [1] [raw/papers/WaferLLM_LLM_Inference_at_Wafer_Scale_2025.pdf](raw/papers/WaferLLM_LLM_Inference_at_Wafer_Scale_2025.pdf) — He et al. (2025)
 - [arXiv:2611.08508](https://arxiv.org/abs/2611.08508) — MeshRT
 - [arXiv:2611.18527](https://arxiv.org/abs/2611.18527) — WaferTetris
+- [arXiv:2611.39931](https://arxiv.org/abs/2611.39931) — SparseWafer

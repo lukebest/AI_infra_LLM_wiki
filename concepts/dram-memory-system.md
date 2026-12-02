@@ -9,8 +9,8 @@ tags:
 - dram
 - hbm
 - wse
-timestamp: '2026-12-01T00:00:00Z'
-updated: 2026-12-01
+timestamp: '2026-12-02T00:00:00Z'
+updated: 2026-12-02
 created: 2026-06-24
 sources:
 - raw/articles/arch-study-30d-day-17.md
@@ -134,6 +134,10 @@ H100 FP16：**1979 TFLOPS** / **3350 GB/s** → Ridge Point ≈ **590 FLOPS/byte
 
 [Upright DRAM on Logic](/papers/upright-dram-on-logic-memory-cubes.md) 指出：已演示凸点间距下边缘触点把 MPU 限制在 2.6 TB/s，投影间距下链路可到 64.3 TB/s，供电压降把交付带宽压到 45.2 TB/s。通道就近映射把中线穿越降到 0.2 TB/s 以下，避免 864 条通道均匀交错对 16.9 TB/s mesh 对剖的过载。
 
+## 2026-12-02：cHBM 阵列用有机基板把岸线外的带宽做成可量产封装
+
+[CASCADE](/papers/cascade-cost-aware-chbm-array.md) 把整段 MoE decode 放到 16 颗同构 cHBM（HBM4 8-Hi，每栈 24 GB / 2.75 TB/s，器件 384 GB）上，D2D 降到 UCIe-S 单向 128 GB/s 以配合标准有机基板。自研仿真里单器件相对 Rubin 吞吐最高 1.71×、能效 3.74×；成本模型在 10 万套、不含 DRAM 核心裸片时，每套 SiP 相对 AMMA 低 38.4%（$1,897 vs $3,081）。
+
 # Citations
 
 [1] [raw/articles/arch-study-30d-day-17.md](raw/articles/arch-study-30d-day-17.md) — H&P Ch.2 内存技术（Day 17）
@@ -145,3 +149,4 @@ H100 FP16：**1979 TFLOPS** / **3350 GB/s** → Ridge Point ≈ **590 FLOPS/byte
 
 [7] [arXiv:2611.02401](https://arxiv.org/abs/2611.02401) — PUD-LLM
 - [arXiv:2611.35524](https://arxiv.org/abs/2611.35524) — Upright DRAM on Logic
+- [arXiv:2611.40808](https://arxiv.org/abs/2611.40808) — CASCADE

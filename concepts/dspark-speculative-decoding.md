@@ -8,9 +8,9 @@ tags:
 - serving
 - deepseek
 - scheduling
-timestamp: '2026-12-01T00:00:00Z'
+timestamp: '2026-12-02T00:00:00Z'
 created: 2026-06-24
-updated: 2026-12-01
+updated: 2026-12-02
 sources:
 - raw/papers/Adaptive_DHiSparse_Speculative_Hierarchical_KV_2026.pdf
 - raw/papers/DSpark_Confidence-Scheduled_Speculative_Decoding_2026.pdf
@@ -107,6 +107,10 @@ Sequential stage (Markov/RNN head): 采样 x_k ~ p_k(·|x_0, x_<k)
 
 [Tree Speculative Decoding on ATOM+](/papers/tree-speculative-decoding-static-graph-npu.md) 在 Rebellions ATOM+ 上用 DFlash 做草稿器，把修复行和树行塞进一次固定的 32 行调用。去掉块边界回放后，16 行线性路径从 59.3 升到 92.3 token/s；预登记的 120 道 GSM8K 上，树验证器相对最快线性基线在 Qwen3-4B / 8B 吞吐 +12.2% / +13.2%。编译查询形状本身就会改变浮点输出，4B 丢失的那一道可以用形状变化单独复现。
 
+## 2026-12-02：端侧树形验证用草稿注意力少装前缀 KV
+
+[Glimpse](/papers/glimpse-edge-speculative-decoding.md)（KU Leuven / vivo，HPCA 2027）观察到树形投机把带宽瓶颈挪到验证：每步仍要装入完整前缀 KV。它用草稿注意力分数做有损选块，再用周期性全注意力复验对齐 greedy 输出，并在端侧 NPU 上加 2.7% 面积的 ISU。周期级仿真相对 EAGLE-3，2K–64K 平均 TPOT 1.33–1.74×、能效 1.40–1.76×。
+
 # Citations
 
 [1] [raw/papers/DSpark_Confidence-Scheduled_Speculative_Decoding_2026.pdf](raw/papers/DSpark_Confidence-Scheduled_Speculative_Decoding_2026.pdf) — Cheng et al., DeepSeek-AI / PKU (2026)
@@ -114,3 +118,4 @@ Sequential stage (Markov/RNN head): 采样 x_k ~ p_k(·|x_0, x_<k)
 [7] [arXiv:2609.33184](https://arxiv.org/pdf/2609.33184) — SpecStream
 [8] [arXiv:2610.13708](https://arxiv.org/abs/2610.13708) — Adaptive DHiSparse
 - [arXiv:2611.35587](https://arxiv.org/abs/2611.35587) — Tree Speculative Decoding on ATOM+
+- [arXiv:2611.39994](https://arxiv.org/abs/2611.39994) — Glimpse

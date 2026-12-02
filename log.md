@@ -1,5 +1,15 @@
 # Bundle Update Log
 
+## 2026-12-02
+
+### Enrich: SparseWafer / CASCADE / Glimpse / Ambar（论文早报）
+- 新增 Paper：[SparseWafer](papers/sparsewafer-dynamic-sparse-prefill-wse.md)（2611.39931）、[CASCADE](papers/cascade-cost-aware-chbm-array.md)（2611.40808）、[Glimpse](papers/glimpse-edge-speculative-decoding.md)（2611.39994，HPCA 2027）、[Ambar](papers/ambar-agentic-sandbox-memory.md)（2611.35212）
+- Raw：四份 stub + PDF 入 raw/papers/；更新 papers/index.md、raw/papers/index.md
+- Concepts：补 [waferllm-system](concepts/waferllm-system.md)、[network-on-wafer](concepts/network-on-wafer.md)、[dram-memory-system](concepts/dram-memory-system.md)、[3d-stacked-ai-chip](concepts/3d-stacked-ai-chip.md)、[dspark-speculative-decoding](concepts/dspark-speculative-decoding.md)、[cxl-tiered-memory](concepts/cxl-tiered-memory.md)、[dsec-sandbox](concepts/dsec-sandbox.md)、[end-to-end-memory-data-path](concepts/end-to-end-memory-data-path.md)
+- SCHEMA taxonomy 无新标签
+- 来源：2026-12-02 AI Infra 论文早报（周二 12-01 新公告已切换；本轮消化其中的 SparseWafer、CASCADE、Glimpse，以及上轮优先、主科跨到智能体沙箱内存路径的 Ambar。上轮优先的 Barter、Mind the Gap / Headway、ROSS 仍挂）
+- **下轮优先**：Headway / Mind the Gap（2611.36722，Meta，流水线并行服务消泡）；Barter（2611.36233，工具交错服务里用工作流进度交换 KV 驻留）；TAMER（2611.40457，HBF 无硬件 FTL 的运行时磨损均衡，写放大至多 1.01、寿命 8.5×–123.1×）；Tetris（2611.38943，HPCA 2027，GPU–PIM 上可组合测试时扩展）。周二还记下但未深挖：Let2Gain（2611.40538，2.5D 芯粒上用 2T Gain-Cell 替换 SRAM 缓存）；HBFWeave（2611.39751，DRAM–HBF 混合服务稀疏 KV，相对纯 HBF 平均吞吐 2.65×）；Rogue（2611.40809，流式 CGRA 近似激活函数）；LogPIM（2611.40272，CAL，HBM PIM 对数算术）；Lattice（2611.41132，闪存内处理）；Reducing Memory Traffic in FP4 LLM Training（2611.39032）。更早仍挂：ROSS（2611.34978）、FlexEngram（2611.37738）、Presage（2611.36851）、GPUFREELINSCALELLM（2611.37426）、What Is Reconfiguration Delay（2611.34955）、ChipArc（2611.37679）、QiMeng-TheoremV（2611.36857）、RankCast（2611.33542）、GPS（2611.33859）、Libtt（2611.34273）、Any-Rate（2611.34402）。
+
 ## 2026-12-01
 
 ### Enrich: Upright DRAM on Logic / NoP Generator / TokenSimV3 / Tree SD on ATOM+（论文早报）

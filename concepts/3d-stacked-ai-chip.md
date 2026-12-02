@@ -11,9 +11,9 @@ tags:
 - interconnect
 - inference
 - architecture
-timestamp: '2026-12-01T00:00:00Z'
+timestamp: '2026-12-02T00:00:00Z'
 created: 2026-06-24
-updated: 2026-12-01
+updated: 2026-12-02
 sources:
 - raw/papers/Upright_DRAM_on_Logic_Memory_Cubes_2026.pdf
 - raw/papers/Exploring the efficiency of 3D-stacked AI chip architecture for LLM inference with voxel.pdf
@@ -125,6 +125,10 @@ HBM4 逻辑 die 约 140.8 mm²，去掉 TSV/PHY 后空余 38.6 mm²；[DuoPD](/p
 
 [Upright DRAM on Logic](/papers/upright-dram-on-logic-memory-cubes.md) 把旁置 HBM 的岸线限制、叠上 HBM 的散热路径，和直立晶粒共享边缘上的供电与数据放在同一套设计空间探索里。投影技术、90 W/cm²、256 GiB 下 MPU 达到 45.2 TB/s，逻辑上的 HBM 在 120 W/cm²、128 GiB 时被热限制在 3.1 TB/s。8B–70B 在 12 ms TPOT 目标下的 decode 吞吐为旁置 HBM 的 2.1–2.4×，数字来自解析仿真，主机步进按 H100 拟合。
 
+## 2026-12-02：同构 cHBM 阵列在逻辑裸片上跑完整 decode
+
+[CASCADE](/papers/cascade-cost-aware-chbm-array.md) 把张量与 SIMD PE 放进 HBM4 逻辑裸片，经 TSV 访问本地栈，芯粒间走三向 D2D，整段 decode 不再经过 GPU 岸线。选择 8-Hi 是在 4-Hi 已给满标称带宽之后，为 BF16 权重和长上下文容量付出的栈高与成本。数字来自事件驱动仿真与封装成本模型。
+
 # Citations
 
 [1] [raw/papers/Exploring the efficiency of 3D-stacked AI chip architecture for LLM inference with voxel.pdf](raw/papers/Exploring the efficiency of 3D-stacked AI chip architecture for LLM inference with voxel.pdf)
@@ -133,3 +137,4 @@ HBM4 逻辑 die 约 140.8 mm²，去掉 TSV/PHY 后空余 38.6 mm²；[DuoPD](/p
 - [arXiv:2610.26991](https://arxiv.org/abs/2610.26991) — 3D-MoE
 - [arXiv:2610.27371](https://arxiv.org/abs/2610.27371) — M3D-FLOW
 - [arXiv:2611.35524](https://arxiv.org/abs/2611.35524) — Upright DRAM on Logic
+- [arXiv:2611.40808](https://arxiv.org/abs/2611.40808) — CASCADE

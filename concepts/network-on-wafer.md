@@ -116,6 +116,9 @@ Samsung [zHBM](/papers/hc2026-samsung-hbm-base-die.md)（Hot Chips 2026）也写
 
 2026-11-20：[PAISF](/papers/paisf-in-order-selection-function.md) 把保序选择函数评到计算晶圆加互连晶圆的间接 WSI 拓扑（约 188–318 个路由器、约 64 个端点）；这里的吞吐收益最小（平均 +7.8%），注入率 0.1 时延迟还略增 1.2%。
 
+2026-12-02：[SparseWafer](/papers/sparsewafer-dynamic-sparse-prefill-wse.md) 指出，在静态配置、流控组播的晶圆网上，路由只有在每个目的地都有空缓冲时才前进；共享同一 KV 流的 PE 若工作落点不同，会互相卡住，使稀疏 prefill 的计算减少难以变成时间。单位循环放置让一组消费者在每一块上的工作相同，并证明任意缓冲深度下该组可以跑得和单个 PE 一样快。
+
+
 # Citations
 
 [1] [raw/papers/Network_Design_Wafer_Scale_WoW_Hybrid_Bonding_2026.pdf](raw/papers/Network_Design_Wafer_Scale_WoW_Hybrid_Bonding_2026.pdf) — Iff et al. 2026
@@ -130,3 +133,4 @@ Samsung [zHBM](/papers/hc2026-samsung-hbm-base-die.md)（Hot Chips 2026）也写
 - [arXiv:2611.18527](https://arxiv.org/abs/2611.18527) — WaferTetris
 - [arXiv:2611.22937](https://arxiv.org/abs/2611.22937) — LASH-PAT
 - [arXiv:2611.22772](https://arxiv.org/abs/2611.22772) — PAISF
+- [arXiv:2611.39931](https://arxiv.org/abs/2611.39931) — SparseWafer

@@ -9,7 +9,7 @@ tags:
 - agentic-ai
 timestamp: '2026-04-28T00:00:00Z'
 created: 2026-04-28
-updated: 2026-09-22
+updated: 2026-12-02
 sources:
 - DeepSeek_V4---d45f7f3c-196b-473d-8faa-8645ce91ea2f.pdf
 - raw/papers/DeepSeek_DSec_Agentic_Sandbox_Infrastructure_2026.pdf
@@ -63,8 +63,13 @@ DeepSeek-V4 的生产级沙箱平台，用于后训练和评估中的 agentic �
 
 与 [Ask the Tool](../papers/ask-tool-progress-agent-kv-serving.md) 对照：DSec 保存工具执行环境状态，Ask the Tool 用 waiting-time 预测管理 KV。与 [PipeSwift](../papers/pipeswift-pipeline-parallel-agentic-serving.md) 对照：PipeSwift 优化 agentic serving 的模型侧流水，DSec 覆盖 RL/eval 的沙箱执行面。完整论文页见 [DeepSeek DSec](../papers/dsec-agentic-sandbox-infrastructure.md)。
 
+## 2026-12-02：沙箱密度被本机内存卡住时的分级回收
+
+[Ambar](/papers/ambar-agentic-sandbox-memory.md) 面向工具交错的编码与数据分析智能体，管理 Docker / microVM 在等待 LLM 或用户时的内存占用。它与 DSec 一样把沙箱当作独立执行面，重点放在本机 DRAM、CXL 与 SSD 之间的放置、压缩和热页恢复。Turin 实测相对常规预留并发 5.9×，P50 任务时间在 SWE-agent / DABStep 上增加 5.5% / 3.3%。
+
 # Citations
 
 1. Huang, J., Tang, H., Chen, J., et al. “DeepSeek Elastic Compute (DSec): A Sandbox Infrastructure for Effective Agentic Training at Scale.” arXiv:2609.22978, 2026. [paper](../papers/dsec-agentic-sandbox-infrastructure.md)
 2. [本地原文 PDF](../raw/papers/DeepSeek_DSec_Agentic_Sandbox_Infrastructure_2026.pdf)；[原始来源记录](../raw/papers/dsec-agentic-sandbox-infrastructure.md)
 3. [旧来源指针 DeepSeek_V4 PDF](DeepSeek_V4---d45f7f3c-196b-473d-8faa-8645ce91ea2f.pdf)
+4. [Ambar](../papers/ambar-agentic-sandbox-memory.md) — Can et al., arXiv:2611.35212, 2026. [raw](../raw/papers/ambar-agentic-sandbox-memory.md)

@@ -11,9 +11,9 @@ tags:
 - noc
 - wse
 - amat
-timestamp: '2026-12-01T00:00:00Z'
+timestamp: '2026-12-02T00:00:00Z'
 created: 2026-07-06
-updated: 2026-12-01
+updated: 2026-12-02
 sources:
 - raw/papers/UlaCache_Unified_Logical_Sparse_KV_Serving_2026.pdf
 - raw/papers/FlatCake_Flat_KVCache_Storage_2026.pdf
@@ -378,6 +378,10 @@ WSE 简化（无 off-chip）:
 
 [Upright DRAM on Logic](/papers/upright-dram-on-logic-memory-cubes.md) 把权重与 KV 的逐步读取映射到立在逻辑裸片上的 DRAM 立方体，并用通道就近映射压低片上对剖流量。[TokenSimV3](/papers/tokensimv3-agentic-serving-simulator.md) 把智能体工具暂停与父子同步接到 L1 GPU / L2 主机 DRAM / L3 共享存储的可编程 KV 层次，并在仿真里扫描 HBF 的读写调度。[Tree Speculative Decoding on ATOM+](/papers/tree-speculative-decoding-static-graph-npu.md) 在运行时拥有物理 KV 的静态图 NPU 上，用同一次固定形状调用完成树验证和水位修复。
 
+## 2026-12-02：晶圆组播停顿、cHBM 岸线外带宽、端侧选块验证，以及沙箱 DRAM/CXL/SSD
+
+[SparseWafer](/papers/sparsewafer-dynamic-sparse-prefill-wse.md) 说明 WSE 上稀疏 prefill 的时间由共享 KV 流的反压决定。[CASCADE](/papers/cascade-cost-aware-chbm-array.md) 把完整 decode 放到 cHBM 阵列上以绕开 GPU 岸线。[Glimpse](/papers/glimpse-edge-speculative-decoding.md) 用草稿注意力减少端侧验证的前缀 KV 装入。[Ambar](/papers/ambar-agentic-sandbox-memory.md) 则把智能体沙箱的空闲内存在本机 DRAM、CXL 与 SSD 之间调度。
+
 # Citations
 
 [1] [raw/articles/arch-study-30d-day-22.md](raw/articles/arch-study-30d-day-22.md) — 存储篇阶段总结（Day 22）
@@ -455,3 +459,7 @@ WSE 简化（无 off-chip）:
 - [arXiv:2611.35524](https://arxiv.org/abs/2611.35524) — Upright DRAM on Logic
 - [arXiv:2611.35704](https://arxiv.org/abs/2611.35704) — TokenSimV3
 - [arXiv:2611.35587](https://arxiv.org/abs/2611.35587) — Tree Speculative Decoding on ATOM+
+- [arXiv:2611.39931](https://arxiv.org/abs/2611.39931) — SparseWafer
+- [arXiv:2611.40808](https://arxiv.org/abs/2611.40808) — CASCADE
+- [arXiv:2611.39994](https://arxiv.org/abs/2611.39994) — Glimpse
+- [arXiv:2611.35212](https://arxiv.org/abs/2611.35212) — Ambar
